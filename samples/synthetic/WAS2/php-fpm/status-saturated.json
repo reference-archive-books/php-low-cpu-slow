@@ -1,0 +1,1 @@
+{"pool": "www", "process manager": "dynamic", "start time": 1898881202, "start since": 16858, "accepted conn": 1033871, "listen queue": 37, "max listen queue": 64, "listen queue len": 511, "idle processes": 0, "active processes": 200, "total processes": 200, "max active processes": 200, "max children reached": 6, "slow requests": 1391}

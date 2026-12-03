@@ -1,0 +1,24 @@
+# fpm-status.conf.example - local-only endpoint for the PHP-FPM status page
+# Book: Section 10.4 and 12.4 (generalized EXAMPLE).
+#
+# Query from the same host:
+#   curl -s 'http://127.0.0.1:8081/fpm-status?json'
+#   scripts/03_fpm_status.sh
+#
+# Never expose this on a public address: it reveals pool and request details.
+
+server {
+    listen 127.0.0.1:8081;
+    server_name localhost;
+    access_log off;
+
+    location = /fpm-status {
+        allow 127.0.0.1;
+        deny all;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_NAME     /fpm-status;
+        fastcgi_param SCRIPT_FILENAME /fpm-status;
+        # Must point at the pool you want to inspect (one status page per pool).
+        fastcgi_pass unix:/run/php-fpm/www.sock;
+    }
+}

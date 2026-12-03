@@ -1,0 +1,39 @@
+; www.conf.example - PHP-FPM pool settings discussed in the book
+; Book: Chapter 3, Sections 8.3-8.4, 10.4 (generalized EXAMPLE, not a recommendation).
+;
+; The numbers below are placeholders. Size them for YOUR server:
+;   pm.max_children  ~ (memory you can give PHP-FPM) / (average worker RSS)
+;   Measure average RSS first, for example:
+;   ps --no-headers -o rss,cmd -C php-fpm | awk '/pool www/ {s+=$1;n++} END {if(n) printf "workers=%d avg=%.1fMB\n", n, s/n/1024}'
+;   Leave room for other processes on the same host (database, cache, cron jobs).
+;
+; After editing: test with  php-fpm -t  , then reload (not restart) if possible.
+
+[www]
+; listen = /run/php-fpm/www.sock      ; or 127.0.0.1:9000 / a private address:port
+
+pm = dynamic
+; Hard ceiling on concurrent PHP requests in this pool.
+; "server reached pm.max_children" in error.log means this ceiling was hit.
+pm.max_children = 200
+; Workers started at boot / reload.
+pm.start_servers = 40
+; Keep at least this many idle workers ready. Too low -> "seems busy" during surges.
+pm.min_spare_servers = 20
+; Kill idle workers above this number.
+pm.max_spare_servers = 50
+; Recycle a worker after N requests (limits slow memory growth). 0 = never.
+pm.max_requests = 500
+
+; Status page for active / idle / total / listen queue.
+; Serve it ONLY on a local address (see configs/nginx/fpm-status.conf.example).
+pm.status_path = /fpm-status
+
+; Slowlog: dump a stack trace when a request runs longer than the timeout.
+; Long-lived requests (SSE, long polling) will appear here even when healthy.
+slowlog = /var/log/php-fpm/www-slow.log
+request_slowlog_timeout = 5s
+
+; Optional hard stop for runaway requests. Think before enabling it for
+; streaming endpoints, which are meant to run long.
+; request_terminate_timeout = 60s

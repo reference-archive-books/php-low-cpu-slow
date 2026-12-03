@@ -1,0 +1,263 @@
+[04-Mar-2030 08:42:11] WARNING: [pool www] seems busy (you may need to increase pm.start_servers, or pm.min/max_spare_servers), spawning 8 children, there are 3 idle, and 88 total children
+[04-Mar-2030 08:53:00] WARNING: [pool www] seems busy (you may need to increase pm.start_servers, or pm.min/max_spare_servers), spawning 8 children, there are 3 idle, and 88 total children
+[05-Mar-2030 07:49:26] WARNING: [pool www] child 27162, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.009199 sec), logging
+[05-Mar-2030 07:49:26] NOTICE: child 27162 stopped for tracing
+[05-Mar-2030 07:49:26] NOTICE: about to trace 27162
+[05-Mar-2030 07:49:26] NOTICE: finished trace of 27162
+[05-Mar-2030 07:57:03] WARNING: [pool www] child 19319, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.009244 sec), logging
+[05-Mar-2030 07:57:03] NOTICE: child 19319 stopped for tracing
+[05-Mar-2030 07:57:03] NOTICE: about to trace 19319
+[05-Mar-2030 07:57:03] NOTICE: finished trace of 19319
+[05-Mar-2030 08:05:11] WARNING: [pool www] child 38416, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.004953 sec), logging
+[05-Mar-2030 08:05:11] NOTICE: child 38416 stopped for tracing
+[05-Mar-2030 08:05:11] NOTICE: about to trace 38416
+[05-Mar-2030 08:05:11] NOTICE: finished trace of 38416
+[05-Mar-2030 08:21:19] WARNING: [pool www] child 30027, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.012492 sec), logging
+[05-Mar-2030 08:21:19] NOTICE: child 30027 stopped for tracing
+[05-Mar-2030 08:21:19] NOTICE: about to trace 30027
+[05-Mar-2030 08:21:19] NOTICE: finished trace of 30027
+[05-Mar-2030 08:30:00] WARNING: [pool www] child 10725, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.003369 sec), logging
+[05-Mar-2030 08:30:00] NOTICE: child 10725 stopped for tracing
+[05-Mar-2030 08:30:00] NOTICE: about to trace 10725
+[05-Mar-2030 08:30:00] NOTICE: finished trace of 10725
+[05-Mar-2030 08:30:10] WARNING: [pool www] child 20992, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.018441 sec), logging
+[05-Mar-2030 08:30:10] NOTICE: child 20992 stopped for tracing
+[05-Mar-2030 08:30:10] NOTICE: about to trace 20992
+[05-Mar-2030 08:30:10] NOTICE: finished trace of 20992
+[05-Mar-2030 08:31:41] WARNING: [pool www] child 26859, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.001576 sec), logging
+[05-Mar-2030 08:31:41] NOTICE: child 26859 stopped for tracing
+[05-Mar-2030 08:31:41] NOTICE: about to trace 26859
+[05-Mar-2030 08:31:41] NOTICE: finished trace of 26859
+[05-Mar-2030 08:32:14] WARNING: [pool www] child 23355, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.003176 sec), logging
+[05-Mar-2030 08:32:14] NOTICE: child 23355 stopped for tracing
+[05-Mar-2030 08:32:14] NOTICE: about to trace 23355
+[05-Mar-2030 08:32:14] NOTICE: finished trace of 23355
+[05-Mar-2030 08:32:19] WARNING: [pool www] child 30176, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.019651 sec), logging
+[05-Mar-2030 08:32:19] NOTICE: child 30176 stopped for tracing
+[05-Mar-2030 08:32:19] NOTICE: about to trace 30176
+[05-Mar-2030 08:32:19] NOTICE: finished trace of 30176
+[05-Mar-2030 08:32:46] WARNING: [pool www] seems busy (you may need to increase pm.start_servers, or pm.min/max_spare_servers), spawning 8 children, there are 0 idle, and 134 total children
+[05-Mar-2030 08:32:54] WARNING: [pool www] child 39808, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.004945 sec), logging
+[05-Mar-2030 08:32:54] NOTICE: child 39808 stopped for tracing
+[05-Mar-2030 08:32:54] NOTICE: about to trace 39808
+[05-Mar-2030 08:32:54] NOTICE: finished trace of 39808
+[05-Mar-2030 08:33:08] WARNING: [pool www] child 18723, script '/home/www/example.kr/html/api-o/legacy_sync.php' (request: "POST /api-o/legacy_sync.php") executing too slow (5.013538 sec), logging
+[05-Mar-2030 08:33:08] NOTICE: child 18723 stopped for tracing
+[05-Mar-2030 08:33:08] NOTICE: about to trace 18723
+[05-Mar-2030 08:33:08] NOTICE: finished trace of 18723
+[05-Mar-2030 08:34:20] WARNING: [pool www] child 27484, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.004443 sec), logging
+[05-Mar-2030 08:34:20] NOTICE: child 27484 stopped for tracing
+[05-Mar-2030 08:34:20] NOTICE: about to trace 27484
+[05-Mar-2030 08:34:20] NOTICE: finished trace of 27484
+[05-Mar-2030 08:34:29] WARNING: [pool www] child 14277, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.001198 sec), logging
+[05-Mar-2030 08:34:29] NOTICE: child 14277 stopped for tracing
+[05-Mar-2030 08:34:29] NOTICE: about to trace 14277
+[05-Mar-2030 08:34:29] NOTICE: finished trace of 14277
+[05-Mar-2030 08:34:51] WARNING: [pool www] child 35949, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.013302 sec), logging
+[05-Mar-2030 08:34:51] NOTICE: child 35949 stopped for tracing
+[05-Mar-2030 08:34:51] NOTICE: about to trace 35949
+[05-Mar-2030 08:34:51] NOTICE: finished trace of 35949
+[05-Mar-2030 08:35:08] WARNING: [pool www] child 20989, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.015953 sec), logging
+[05-Mar-2030 08:35:08] NOTICE: child 20989 stopped for tracing
+[05-Mar-2030 08:35:08] NOTICE: about to trace 20989
+[05-Mar-2030 08:35:08] NOTICE: finished trace of 20989
+[05-Mar-2030 08:35:19] WARNING: [pool www] child 34072, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.017582 sec), logging
+[05-Mar-2030 08:35:19] NOTICE: child 34072 stopped for tracing
+[05-Mar-2030 08:35:19] NOTICE: about to trace 34072
+[05-Mar-2030 08:35:19] NOTICE: finished trace of 34072
+[05-Mar-2030 08:35:36] WARNING: [pool www] child 32496, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.017407 sec), logging
+[05-Mar-2030 08:35:36] NOTICE: child 32496 stopped for tracing
+[05-Mar-2030 08:35:36] NOTICE: about to trace 32496
+[05-Mar-2030 08:35:36] NOTICE: finished trace of 32496
+[05-Mar-2030 08:35:41] WARNING: [pool www] child 19003, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.017543 sec), logging
+[05-Mar-2030 08:35:41] NOTICE: child 19003 stopped for tracing
+[05-Mar-2030 08:35:41] NOTICE: about to trace 19003
+[05-Mar-2030 08:35:41] NOTICE: finished trace of 19003
+[05-Mar-2030 08:36:25] WARNING: [pool www] child 26436, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.019780 sec), logging
+[05-Mar-2030 08:36:25] NOTICE: child 26436 stopped for tracing
+[05-Mar-2030 08:36:25] NOTICE: about to trace 26436
+[05-Mar-2030 08:36:25] NOTICE: finished trace of 26436
+[05-Mar-2030 08:36:28] WARNING: [pool www] child 28142, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.003988 sec), logging
+[05-Mar-2030 08:36:28] NOTICE: child 28142 stopped for tracing
+[05-Mar-2030 08:36:28] NOTICE: about to trace 28142
+[05-Mar-2030 08:36:28] NOTICE: finished trace of 28142
+[05-Mar-2030 08:36:37] WARNING: [pool www] child 28806, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.016292 sec), logging
+[05-Mar-2030 08:36:37] NOTICE: child 28806 stopped for tracing
+[05-Mar-2030 08:36:37] NOTICE: about to trace 28806
+[05-Mar-2030 08:36:37] NOTICE: finished trace of 28806
+[05-Mar-2030 08:36:57] WARNING: [pool www] child 28718, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.005035 sec), logging
+[05-Mar-2030 08:36:57] NOTICE: child 28718 stopped for tracing
+[05-Mar-2030 08:36:57] NOTICE: about to trace 28718
+[05-Mar-2030 08:36:57] NOTICE: finished trace of 28718
+[05-Mar-2030 08:37:01] WARNING: [pool www] child 36925, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.002307 sec), logging
+[05-Mar-2030 08:37:01] NOTICE: child 36925 stopped for tracing
+[05-Mar-2030 08:37:01] NOTICE: about to trace 36925
+[05-Mar-2030 08:37:01] NOTICE: finished trace of 36925
+[05-Mar-2030 08:37:25] WARNING: [pool www] child 11679, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.012604 sec), logging
+[05-Mar-2030 08:37:25] NOTICE: child 11679 stopped for tracing
+[05-Mar-2030 08:37:25] NOTICE: about to trace 11679
+[05-Mar-2030 08:37:25] NOTICE: finished trace of 11679
+[05-Mar-2030 08:37:38] WARNING: [pool www] child 20673, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.000333 sec), logging
+[05-Mar-2030 08:37:38] NOTICE: child 20673 stopped for tracing
+[05-Mar-2030 08:37:38] NOTICE: about to trace 20673
+[05-Mar-2030 08:37:38] NOTICE: finished trace of 20673
+[05-Mar-2030 08:37:46] WARNING: [pool www] child 16005, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.011622 sec), logging
+[05-Mar-2030 08:37:46] NOTICE: child 16005 stopped for tracing
+[05-Mar-2030 08:37:46] NOTICE: about to trace 16005
+[05-Mar-2030 08:37:46] NOTICE: finished trace of 16005
+[05-Mar-2030 08:38:18] WARNING: [pool www] child 23695, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.002237 sec), logging
+[05-Mar-2030 08:38:18] NOTICE: child 23695 stopped for tracing
+[05-Mar-2030 08:38:18] NOTICE: about to trace 23695
+[05-Mar-2030 08:38:18] NOTICE: finished trace of 23695
+[05-Mar-2030 08:39:13] WARNING: [pool www] child 16699, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.011659 sec), logging
+[05-Mar-2030 08:39:13] NOTICE: child 16699 stopped for tracing
+[05-Mar-2030 08:39:13] NOTICE: about to trace 16699
+[05-Mar-2030 08:39:13] NOTICE: finished trace of 16699
+[05-Mar-2030 08:39:49] WARNING: [pool www] child 27066, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.008670 sec), logging
+[05-Mar-2030 08:39:49] NOTICE: child 27066 stopped for tracing
+[05-Mar-2030 08:39:49] NOTICE: about to trace 27066
+[05-Mar-2030 08:39:49] NOTICE: finished trace of 27066
+[05-Mar-2030 08:40:03] WARNING: [pool www] child 24844, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.015870 sec), logging
+[05-Mar-2030 08:40:03] NOTICE: child 24844 stopped for tracing
+[05-Mar-2030 08:40:03] NOTICE: about to trace 24844
+[05-Mar-2030 08:40:03] NOTICE: finished trace of 24844
+[05-Mar-2030 08:40:04] WARNING: [pool www] child 14433, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.008901 sec), logging
+[05-Mar-2030 08:40:04] NOTICE: child 14433 stopped for tracing
+[05-Mar-2030 08:40:04] NOTICE: about to trace 14433
+[05-Mar-2030 08:40:04] NOTICE: finished trace of 14433
+[05-Mar-2030 08:40:09] WARNING: [pool www] child 30441, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.008011 sec), logging
+[05-Mar-2030 08:40:09] NOTICE: child 30441 stopped for tracing
+[05-Mar-2030 08:40:09] NOTICE: about to trace 30441
+[05-Mar-2030 08:40:09] NOTICE: finished trace of 30441
+[05-Mar-2030 08:40:13] WARNING: [pool www] child 38238, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.017241 sec), logging
+[05-Mar-2030 08:40:13] NOTICE: child 38238 stopped for tracing
+[05-Mar-2030 08:40:13] NOTICE: about to trace 38238
+[05-Mar-2030 08:40:13] NOTICE: finished trace of 38238
+[05-Mar-2030 08:40:29] WARNING: [pool www] child 30099, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.013304 sec), logging
+[05-Mar-2030 08:40:29] NOTICE: child 30099 stopped for tracing
+[05-Mar-2030 08:40:29] NOTICE: about to trace 30099
+[05-Mar-2030 08:40:29] NOTICE: finished trace of 30099
+[05-Mar-2030 08:40:37] WARNING: [pool www] child 27928, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.013369 sec), logging
+[05-Mar-2030 08:40:37] NOTICE: child 27928 stopped for tracing
+[05-Mar-2030 08:40:37] NOTICE: about to trace 27928
+[05-Mar-2030 08:40:37] NOTICE: finished trace of 27928
+[05-Mar-2030 08:43:05] WARNING: [pool www] child 19248, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.014801 sec), logging
+[05-Mar-2030 08:43:05] NOTICE: child 19248 stopped for tracing
+[05-Mar-2030 08:43:05] NOTICE: about to trace 19248
+[05-Mar-2030 08:43:05] NOTICE: finished trace of 19248
+[05-Mar-2030 08:43:08] WARNING: [pool www] child 18118, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.019301 sec), logging
+[05-Mar-2030 08:43:08] NOTICE: child 18118 stopped for tracing
+[05-Mar-2030 08:43:08] NOTICE: about to trace 18118
+[05-Mar-2030 08:43:08] NOTICE: finished trace of 18118
+[05-Mar-2030 08:43:11] WARNING: [pool www] child 28596, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.018177 sec), logging
+[05-Mar-2030 08:43:11] NOTICE: child 28596 stopped for tracing
+[05-Mar-2030 08:43:11] NOTICE: about to trace 28596
+[05-Mar-2030 08:43:11] NOTICE: finished trace of 28596
+[05-Mar-2030 08:43:12] WARNING: [pool www] child 11470, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.008204 sec), logging
+[05-Mar-2030 08:43:12] NOTICE: child 11470 stopped for tracing
+[05-Mar-2030 08:43:12] NOTICE: about to trace 11470
+[05-Mar-2030 08:43:12] NOTICE: finished trace of 11470
+[05-Mar-2030 08:43:36] WARNING: [pool www] child 30789, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.004482 sec), logging
+[05-Mar-2030 08:43:36] NOTICE: child 30789 stopped for tracing
+[05-Mar-2030 08:43:36] NOTICE: about to trace 30789
+[05-Mar-2030 08:43:36] NOTICE: finished trace of 30789
+[05-Mar-2030 08:44:33] WARNING: [pool www] child 32250, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.010855 sec), logging
+[05-Mar-2030 08:44:33] NOTICE: child 32250 stopped for tracing
+[05-Mar-2030 08:44:33] NOTICE: about to trace 32250
+[05-Mar-2030 08:44:33] NOTICE: finished trace of 32250
+[05-Mar-2030 08:44:50] WARNING: [pool www] child 21301, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.017643 sec), logging
+[05-Mar-2030 08:44:50] NOTICE: child 21301 stopped for tracing
+[05-Mar-2030 08:44:50] NOTICE: about to trace 21301
+[05-Mar-2030 08:44:50] NOTICE: finished trace of 21301
+[05-Mar-2030 08:46:32] WARNING: [pool www] child 11406, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.012833 sec), logging
+[05-Mar-2030 08:46:32] NOTICE: child 11406 stopped for tracing
+[05-Mar-2030 08:46:32] NOTICE: about to trace 11406
+[05-Mar-2030 08:46:32] NOTICE: finished trace of 11406
+[05-Mar-2030 08:46:34] WARNING: [pool www] child 15386, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.002790 sec), logging
+[05-Mar-2030 08:46:34] NOTICE: child 15386 stopped for tracing
+[05-Mar-2030 08:46:34] NOTICE: about to trace 15386
+[05-Mar-2030 08:46:34] NOTICE: finished trace of 15386
+[05-Mar-2030 08:46:50] WARNING: [pool www] child 20467, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.003708 sec), logging
+[05-Mar-2030 08:46:50] NOTICE: child 20467 stopped for tracing
+[05-Mar-2030 08:46:50] NOTICE: about to trace 20467
+[05-Mar-2030 08:46:50] NOTICE: finished trace of 20467
+[05-Mar-2030 08:46:59] WARNING: [pool www] child 11448, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.015008 sec), logging
+[05-Mar-2030 08:46:59] NOTICE: child 11448 stopped for tracing
+[05-Mar-2030 08:46:59] NOTICE: about to trace 11448
+[05-Mar-2030 08:46:59] NOTICE: finished trace of 11448
+[05-Mar-2030 08:47:19] WARNING: [pool www] seems busy (you may need to increase pm.start_servers, or pm.min/max_spare_servers), spawning 16 children, there are 3 idle, and 123 total children
+[05-Mar-2030 08:47:30] WARNING: [pool www] child 36048, script '/home/www/example.kr/html/api-o/legacy_sync.php' (request: "POST /api-o/legacy_sync.php") executing too slow (5.015362 sec), logging
+[05-Mar-2030 08:47:30] NOTICE: child 36048 stopped for tracing
+[05-Mar-2030 08:47:30] NOTICE: about to trace 36048
+[05-Mar-2030 08:47:30] NOTICE: finished trace of 36048
+[05-Mar-2030 08:48:05] WARNING: [pool www] seems busy (you may need to increase pm.start_servers, or pm.min/max_spare_servers), spawning 32 children, there are 0 idle, and 141 total children
+[05-Mar-2030 08:49:11] WARNING: [pool www] child 30988, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.017504 sec), logging
+[05-Mar-2030 08:49:11] NOTICE: child 30988 stopped for tracing
+[05-Mar-2030 08:49:11] NOTICE: about to trace 30988
+[05-Mar-2030 08:49:11] NOTICE: finished trace of 30988
+[05-Mar-2030 08:49:24] WARNING: [pool www] child 37154, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.017866 sec), logging
+[05-Mar-2030 08:49:24] NOTICE: child 37154 stopped for tracing
+[05-Mar-2030 08:49:24] NOTICE: about to trace 37154
+[05-Mar-2030 08:49:24] NOTICE: finished trace of 37154
+[05-Mar-2030 08:50:19] WARNING: [pool www] child 30481, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.000945 sec), logging
+[05-Mar-2030 08:50:19] NOTICE: child 30481 stopped for tracing
+[05-Mar-2030 08:50:19] NOTICE: about to trace 30481
+[05-Mar-2030 08:50:19] NOTICE: finished trace of 30481
+[05-Mar-2030 08:50:26] WARNING: [pool www] child 26711, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.005560 sec), logging
+[05-Mar-2030 08:50:26] NOTICE: child 26711 stopped for tracing
+[05-Mar-2030 08:50:26] NOTICE: about to trace 26711
+[05-Mar-2030 08:50:26] NOTICE: finished trace of 26711
+[05-Mar-2030 08:50:28] WARNING: [pool www] child 35850, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.019828 sec), logging
+[05-Mar-2030 08:50:28] NOTICE: child 35850 stopped for tracing
+[05-Mar-2030 08:50:28] NOTICE: about to trace 35850
+[05-Mar-2030 08:50:28] NOTICE: finished trace of 35850
+[05-Mar-2030 08:50:33] WARNING: [pool www] child 14215, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.004264 sec), logging
+[05-Mar-2030 08:50:33] NOTICE: child 14215 stopped for tracing
+[05-Mar-2030 08:50:33] NOTICE: about to trace 14215
+[05-Mar-2030 08:50:33] NOTICE: finished trace of 14215
+[05-Mar-2030 08:52:47] WARNING: [pool www] child 22998, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.013457 sec), logging
+[05-Mar-2030 08:52:47] NOTICE: child 22998 stopped for tracing
+[05-Mar-2030 08:52:47] NOTICE: about to trace 22998
+[05-Mar-2030 08:52:47] NOTICE: finished trace of 22998
+[05-Mar-2030 08:52:51] WARNING: [pool www] seems busy (you may need to increase pm.start_servers, or pm.min/max_spare_servers), spawning 16 children, there are 3 idle, and 142 total children
+[05-Mar-2030 08:52:52] WARNING: [pool www] child 32024, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.002063 sec), logging
+[05-Mar-2030 08:52:52] NOTICE: child 32024 stopped for tracing
+[05-Mar-2030 08:52:52] NOTICE: about to trace 32024
+[05-Mar-2030 08:52:52] NOTICE: finished trace of 32024
+[05-Mar-2030 08:52:53] WARNING: [pool www] child 29919, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.014318 sec), logging
+[05-Mar-2030 08:52:53] NOTICE: child 29919 stopped for tracing
+[05-Mar-2030 08:52:53] NOTICE: about to trace 29919
+[05-Mar-2030 08:52:53] NOTICE: finished trace of 29919
+[05-Mar-2030 08:52:53] WARNING: [pool www] child 25289, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.019813 sec), logging
+[05-Mar-2030 08:52:53] NOTICE: child 25289 stopped for tracing
+[05-Mar-2030 08:52:53] NOTICE: about to trace 25289
+[05-Mar-2030 08:52:53] NOTICE: finished trace of 25289
+[05-Mar-2030 08:53:21] WARNING: [pool www] child 11009, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.012914 sec), logging
+[05-Mar-2030 08:53:21] NOTICE: child 11009 stopped for tracing
+[05-Mar-2030 08:53:21] NOTICE: about to trace 11009
+[05-Mar-2030 08:53:21] NOTICE: finished trace of 11009
+[05-Mar-2030 08:53:51] WARNING: [pool www] child 16298, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.018053 sec), logging
+[05-Mar-2030 08:53:51] NOTICE: child 16298 stopped for tracing
+[05-Mar-2030 08:53:51] NOTICE: about to trace 16298
+[05-Mar-2030 08:53:51] NOTICE: finished trace of 16298
+[05-Mar-2030 08:54:09] WARNING: [pool www] child 17442, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.007964 sec), logging
+[05-Mar-2030 08:54:09] NOTICE: child 17442 stopped for tracing
+[05-Mar-2030 08:54:09] NOTICE: about to trace 17442
+[05-Mar-2030 08:54:09] NOTICE: finished trace of 17442
+[05-Mar-2030 08:54:11] WARNING: [pool www] child 22613, script '/home/www/example.kr/html/api-o/legacy_sync.php' (request: "POST /api-o/legacy_sync.php") executing too slow (5.004438 sec), logging
+[05-Mar-2030 08:54:11] NOTICE: child 22613 stopped for tracing
+[05-Mar-2030 08:54:11] NOTICE: about to trace 22613
+[05-Mar-2030 08:54:11] NOTICE: finished trace of 22613
+[05-Mar-2030 08:54:29] WARNING: [pool www] child 23485, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.007601 sec), logging
+[05-Mar-2030 08:54:29] NOTICE: child 23485 stopped for tracing
+[05-Mar-2030 08:54:29] NOTICE: about to trace 23485
+[05-Mar-2030 08:54:29] NOTICE: finished trace of 23485
+[05-Mar-2030 08:54:35] WARNING: [pool www] seems busy (you may need to increase pm.start_servers, or pm.min/max_spare_servers), spawning 32 children, there are 2 idle, and 140 total children
+[05-Mar-2030 08:54:39] WARNING: [pool www] child 32829, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.004185 sec), logging
+[05-Mar-2030 08:54:39] NOTICE: child 32829 stopped for tracing
+[05-Mar-2030 08:54:39] NOTICE: about to trace 32829
+[05-Mar-2030 08:54:39] NOTICE: finished trace of 32829
+[05-Mar-2030 08:55:02] WARNING: [pool www] child 27242, script '/home/www/example.kr/html/api-n/index.php' (request: "GET /api-n/index.php?route=%2Fapi-n%2Fnotify%2Fstream") executing too slow (5.005528 sec), logging
+[05-Mar-2030 08:55:02] NOTICE: child 27242 stopped for tracing
+[05-Mar-2030 08:55:02] NOTICE: about to trace 27242
+[05-Mar-2030 08:55:02] NOTICE: finished trace of 27242

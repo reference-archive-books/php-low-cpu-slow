@@ -1,0 +1,26 @@
+# upstream-weights.conf.example - spreading FastCGI requests across PHP-FPM servers
+# Book: Section 8.5 and 12.9 (generalized EXAMPLE).
+#
+# Share of requests for a server = its weight / sum of all weights.
+#   1 : 2 : 1  ->  25.0% / 50.0% / 25.0%
+#   2 : 3 : 2  ->  28.6% / 42.9% / 28.6%
+# Raising one weight does not always raise its share; the total changes too.
+#
+# Before choosing weights, compare per server: CPU, memory, pm.max_children,
+# and other roles on the same host (for example a database primary).
+# A bigger server that also runs the database may need LESS PHP traffic.
+
+upstream php_backend {
+    server unix:/run/php-fpm/www.sock  weight=2 max_fails=2 fail_timeout=30s;  # WAS1 (local)
+    server 10.0.0.12:9000              weight=3 max_fails=2 fail_timeout=30s;  # WAS2
+    server 10.0.0.13:9000              weight=2 max_fails=2 fail_timeout=30s;  # WAS3
+}
+
+# server {
+#     ...
+#     location ~ \.php$ {
+#         include fastcgi_params;
+#         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+#         fastcgi_pass php_backend;
+#     }
+# }

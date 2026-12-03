@@ -1,0 +1,93 @@
+/usr/sbin/mysqld, Version: 5.6.51-log (MySQL Community Server (GPL)). started with:
+Tcp port: 3306  Unix socket: /var/lib/mysql/mysql.sock
+Time                 Id Command    Argument
+# Time: 300305  1:12:09
+# User@Host: app[app] @ WAS1 []  Id: 864128
+# Query_time: 5.538962  Lock_time: 0.000144 Rows_sent: 1  Rows_examined: 769757
+SET timestamp=1898871129;
+select a.* from member_device a where exists (select 1 from push_queue q where q.member_id = a.member_id and q.queued_at between date_add(sysdate(), interval -30 minute) and date_add(sysdate(), interval -10 minute));
+# Time: 300305  3:40:51
+# User@Host: app[app] @ WAS2 []  Id: 811494
+# Query_time: 5.166029  Lock_time: 0.00088 Rows_sent: 1  Rows_examined: 1495567
+SET timestamp=1898880051;
+select count(*) from order_history_203003 where created_at >= date_add(now(), interval -31 day) and exists (select 1 from delivery_result_203003 d where d.order_key = order_history_203003.order_key);
+# Time: 300305  6:02:33
+# User@Host: app[app] @ WAS1 []  Id: 865037
+# Query_time: 5.250793  Lock_time: 0.00057 Rows_sent: 1  Rows_examined: 1158029
+SET timestamp=1898888553;
+select a.* from member_device a where exists (select 1 from push_queue q where q.member_id = a.member_id and q.queued_at between date_add(sysdate(), interval -30 minute) and date_add(sysdate(), interval -10 minute));
+# Time: 300305  7:18:45
+# User@Host: app[app] @ WAS3 []  Id: 898127
+# Query_time: 5.280543  Lock_time: 0.000138 Rows_sent: 1  Rows_examined: 714304
+SET timestamp=1898893125;
+select count(*) from order_history_203003 where created_at >= date_add(now(), interval -31 day) and exists (select 1 from delivery_result_203003 d where d.order_key = order_history_203003.order_key);
+# Time: 300305  7:59:02
+# User@Host: app[app] @ WAS1 []  Id: 896691
+# Query_time: 5.073009  Lock_time: 0.000127 Rows_sent: 9  Rows_examined: 711261
+SET timestamp=1898895542;
+select count(*) from order_history_203003 where created_at >= date_add(now(), interval -31 day) and exists (select 1 from delivery_result_203003 d where d.order_key = order_history_203003.order_key);
+# Time: 300305  8:39:17
+# User@Host: app[app] @ WAS3 []  Id: 814813
+# Query_time: 5.304447  Lock_time: 0.000115 Rows_sent: 1  Rows_examined: 1582252
+SET timestamp=1898897957;
+select count(*) from order_history_203003 where created_at >= date_add(now(), interval -31 day) and exists (select 1 from delivery_result_203003 d where d.order_key = order_history_203003.order_key);
+# Time: 300305  8:46:06
+# User@Host: app[app] @ WAS1 []  Id: 860799
+# Query_time: 5.342259  Lock_time: 0.000117 Rows_sent: 1  Rows_examined: 650558
+SET timestamp=1898898366;
+select count(*) from order_history_203003 where created_at >= date_add(now(), interval -31 day) and exists (select 1 from delivery_result_203003 d where d.order_key = order_history_203003.order_key);
+# Time: 300305  8:48:46
+# User@Host: app[app] @ WAS1 []  Id: 897007
+# Query_time: 5.260957  Lock_time: 0.00078 Rows_sent: 1  Rows_examined: 1306431
+SET timestamp=1898898526;
+select a.* from member_device a where exists (select 1 from push_queue q where q.member_id = a.member_id and q.queued_at between date_add(sysdate(), interval -30 minute) and date_add(sysdate(), interval -10 minute));
+# Time: 300305 10:05:40
+# User@Host: app[app] @ WAS1 []  Id: 843452
+# Query_time: 5.115015  Lock_time: 0.000104 Rows_sent: 1  Rows_examined: 893431
+SET timestamp=1898903140;
+select a.* from member_device a where exists (select 1 from push_queue q where q.member_id = a.member_id and q.queued_at between date_add(sysdate(), interval -30 minute) and date_add(sysdate(), interval -10 minute));
+# Time: 300305 11:31:12
+# User@Host: app[app] @ WAS1 []  Id: 851105
+# Query_time: 5.585716  Lock_time: 0.000114 Rows_sent: 9  Rows_examined: 1290842
+SET timestamp=1898908272;
+select count(*) from order_history_203003 where created_at >= date_add(now(), interval -31 day) and exists (select 1 from delivery_result_203003 d where d.order_key = order_history_203003.order_key);
+# Time: 300305 12:44:58
+# User@Host: app[app] @ WAS1 []  Id: 846780
+# Query_time: 5.109421  Lock_time: 0.00093 Rows_sent: 9  Rows_examined: 608284
+SET timestamp=1898912698;
+select count(*) from order_history_203003 where created_at >= date_add(now(), interval -31 day) and exists (select 1 from delivery_result_203003 d where d.order_key = order_history_203003.order_key);
+# Time: 300305 13:09:30
+# User@Host: app[app] @ WAS3 []  Id: 858072
+# Query_time: 5.558702  Lock_time: 0.000124 Rows_sent: 1  Rows_examined: 945757
+SET timestamp=1898914170;
+select a.* from member_device a where exists (select 1 from push_queue q where q.member_id = a.member_id and q.queued_at between date_add(sysdate(), interval -30 minute) and date_add(sysdate(), interval -10 minute));
+# Time: 300305 14:22:01
+# User@Host: app[app] @ WAS3 []  Id: 894173
+# Query_time: 5.043702  Lock_time: 0.00085 Rows_sent: 1  Rows_examined: 1074319
+SET timestamp=1898918521;
+select a.* from member_device a where exists (select 1 from push_queue q where q.member_id = a.member_id and q.queued_at between date_add(sysdate(), interval -30 minute) and date_add(sysdate(), interval -10 minute));
+# Time: 300305 15:47:19
+# User@Host: app[app] @ WAS1 []  Id: 890244
+# Query_time: 5.525875  Lock_time: 0.00062 Rows_sent: 1  Rows_examined: 1577181
+SET timestamp=1898923639;
+select a.* from member_device a where exists (select 1 from push_queue q where q.member_id = a.member_id and q.queued_at between date_add(sysdate(), interval -30 minute) and date_add(sysdate(), interval -10 minute));
+# Time: 300305 17:03:44
+# User@Host: app[app] @ WAS1 []  Id: 850087
+# Query_time: 5.596580  Lock_time: 0.000119 Rows_sent: 1  Rows_examined: 863458
+SET timestamp=1898928224;
+select a.* from member_device a where exists (select 1 from push_queue q where q.member_id = a.member_id and q.queued_at between date_add(sysdate(), interval -30 minute) and date_add(sysdate(), interval -10 minute));
+# Time: 300305 19:26:08
+# User@Host: app[app] @ WAS2 []  Id: 800580
+# Query_time: 5.255269  Lock_time: 0.00058 Rows_sent: 1  Rows_examined: 1334063
+SET timestamp=1898936768;
+select count(*) from order_history_203003 where created_at >= date_add(now(), interval -31 day) and exists (select 1 from delivery_result_203003 d where d.order_key = order_history_203003.order_key);
+# Time: 300305 21:10:55
+# User@Host: app[app] @ WAS2 []  Id: 833583
+# Query_time: 5.249045  Lock_time: 0.00091 Rows_sent: 9  Rows_examined: 857746
+SET timestamp=1898943055;
+select a.* from member_device a where exists (select 1 from push_queue q where q.member_id = a.member_id and q.queued_at between date_add(sysdate(), interval -30 minute) and date_add(sysdate(), interval -10 minute));
+# Time: 300305 23:58:37
+# User@Host: app[app] @ WAS2 []  Id: 871854
+# Query_time: 5.141526  Lock_time: 0.00068 Rows_sent: 1  Rows_examined: 958239
+SET timestamp=1898953117;
+select a.* from member_device a where exists (select 1 from push_queue q where q.member_id = a.member_id and q.queued_at between date_add(sysdate(), interval -30 minute) and date_add(sysdate(), interval -10 minute));

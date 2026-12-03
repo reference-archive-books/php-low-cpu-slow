@@ -1,0 +1,19 @@
+# /etc/logrotate.d/nginx  (EXAMPLE - merge with the file your package installed)
+# Daily rotation, keep about six months, compressed, dated file names such as
+# access.log-20300306.gz. Note the date is the ROTATION day: a file named
+# -20300306 usually holds the previous day's lines. Filter by the timestamps
+# inside the log.
+/var/log/nginx/*.log {
+    daily
+    rotate 180
+    dateext
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 nginx adm
+    sharedscripts
+    postrotate
+        [ -f /run/nginx.pid ] && kill -USR1 "$(cat /run/nginx.pid)"
+    endscript
+}

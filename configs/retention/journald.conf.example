@@ -1,0 +1,10 @@
+# /etc/systemd/journald.conf  (EXAMPLE)
+# Persistent storage requires /var/log/journal to exist (Storage=auto) or
+# Storage=persistent. Then restart systemd-journald.
+[Journal]
+Storage=persistent
+# Upper bound on disk use; old entries are removed first when it is reached.
+SystemMaxUse=4G
+# Remove entries older than this even if space remains.
+MaxRetentionSec=6month
+# Check what is actually kept:  journalctl --list-boots ; journalctl --disk-usage

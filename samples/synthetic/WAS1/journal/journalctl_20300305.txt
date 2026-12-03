@@ -1,0 +1,10 @@
+# SYNTHETIC sample: journal output for WAS1 on 2030-03-05 (the journal itself is binary).
+
+$ journalctl -k --since "2030-03-05 08:30:00" --until "2030-03-05 08:55:59"
+-- Logs begin at Mon 2030-01-07 09:14:22 KST, end at Thu 2030-03-07 11:02:51 KST. --
+-- No entries --
+
+$ journalctl --since "2030-03-05 08:30:00" --until "2030-03-05 08:55:59" -p warning
+-- Logs begin at Mon 2030-01-07 09:14:22 KST, end at Thu 2030-03-07 11:02:51 KST. --
+Mar 05 08:36:10 WAS1 systemd[1]: notify-worker.service failed.
+Mar 05 08:51:44 WAS1 systemd[1]: notify-worker.service failed.

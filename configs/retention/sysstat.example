@@ -1,0 +1,15 @@
+# sysstat history (EXAMPLE)
+#
+# RHEL / CentOS / Rocky:  /etc/sysconfig/sysstat
+# Debian / Ubuntu:        /etc/sysstat/sysstat  (also set ENABLED="true" in /etc/default/sysstat)
+#
+# Number of days of daily data files to keep (sa01..sa31 / saYYYYMMDD).
+HISTORY=180
+# Compress data files older than this many days.
+COMPRESSAFTER=31
+#
+# When HISTORY is larger than 28, sysstat keeps files in a way that avoids
+# overwriting the same day of a previous month; see the comments in your
+# distribution's file and `man sa1` for the exact behavior of your version.
+# Verify afterwards that an old day can still be read:
+#   ls /var/log/sa/ ; sar -u -f /var/log/sa/<file>

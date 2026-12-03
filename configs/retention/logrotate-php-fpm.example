@@ -1,0 +1,15 @@
+# /etc/logrotate.d/php-fpm  (EXAMPLE - merge with the file your package installed)
+/var/log/php-fpm/*log {
+    daily
+    rotate 180
+    dateext
+    compress
+    delaycompress
+    missingok
+    notifempty
+    sharedscripts
+    postrotate
+        # Ask the PHP-FPM master to reopen its log files.
+        [ -f /run/php-fpm/php-fpm.pid ] && kill -USR1 "$(cat /run/php-fpm/php-fpm.pid)"
+    endscript
+}
