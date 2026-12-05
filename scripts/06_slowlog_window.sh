@@ -42,11 +42,11 @@ if [[ -n $PAT ]]; then
 fi
 
 section "script_filename (top $TOP)"
-grep '^script_filename = ' "$TMP" | sed 's/^script_filename = //' | sort | uniq -c | sort -nr | head -n "$TOP"
+grep '^script_filename = ' "$TMP" | sed 's/^script_filename = //' | sort | uniq -c | sort -nr | top_n "$TOP"
 echo "(a front controller such as index.php does not identify the endpoint; read the stack)"
 
 section "Functions in stacks (top $TOP)"
-grep -oE '\] [A-Za-z0-9_:>-]+\(\)' "$TMP" | sed 's/^\] //' | sort | uniq -c | sort -nr | head -n "$TOP"
+grep -oE '\] [A-Za-z0-9_:>-]+\(\)' "$TMP" | sed 's/^\] //' | sort | uniq -c | sort -nr | top_n "$TOP"
 
 section "Innermost frame of each trace (where the worker was waiting)"
-awk '/^\[[0-9][0-9]-/ {want=1; next} want && /^\[0x/ {sub(/^\[0x[0-9a-f]+\] /,""); print; want=0}' "$TMP" | sort | uniq -c | sort -nr | head -n "$TOP"
+awk '/^\[[0-9][0-9]-/ {want=1; next} want && /^\[0x/ {sub(/^\[0x[0-9a-f]+\] /,""); print; want=0}' "$TMP" | sort | uniq -c | sort -nr | top_n "$TOP"

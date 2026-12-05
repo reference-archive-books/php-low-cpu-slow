@@ -1,0 +1,8 @@
+# Keep LF line endings on Windows checkouts (core.autocrlf=true would break bash scripts).
+*.sh       text eol=lf
+*.example  text eol=lf
+*.py       text eol=lf
+*.log      text eol=lf
+*.txt      text eol=lf
+*.json     text eol=lf
+*.gz       binary

@@ -65,14 +65,14 @@ awk -v sf="$NGINX_STATUS_FIELD" '$sf ~ /^50[234]$/ {g++} END {printf "502/503/50
 section "Routes with 499 (top $TOP)"
 awk -v sf="$NGINX_STATUS_FIELD" -v uf="$NGINX_URL_FIELD" -v rp="$ROUTE_PARAM" "$ROUTE_AWK"'
   $sf==499 { c[route($uf)]++; n++ }
-  END { for (r in c) printf "%7d %5.1f%% %s\n", c[r], c[r]*100/n, r }' "$TMP" | sort -nr | head -n "$TOP"
+  END { for (r in c) printf "%7d %5.1f%% %s\n", c[r], c[r]*100/n, r }' "$TMP" | sort -nr | top_n "$TOP"
 
 section "Most requested paths, query string removed (top $TOP)"
 awk -v uf="$NGINX_URL_FIELD" '{ u=$uf; sub(/\?.*/,"",u); c[u]++ }
-  END { for (u in c) printf "%7d %s\n", c[u], u }' "$TMP" | sort -nr | head -n "$TOP"
+  END { for (u in c) printf "%7d %s\n", c[u], u }' "$TMP" | sort -nr | top_n "$TOP"
 echo "(a front controller such as index.php hides many features; see the route list above)"
 
 section "Top client IPs (top 5)"
 awk -v f="$NGINX_IP_FIELD" -v n="$TOTAL" -v show="$SHOWIP" '{ c[$f]++ }
   END { for (ip in c) { o=ip; if (!show) sub(/[.:][^.:]*$/, ".x", o)
-        printf "%7d %5.2f%% %s\n", c[ip], c[ip]*100/n, o } }' "$TMP" | sort -nr | head -n 5
+        printf "%7d %5.2f%% %s\n", c[ip], c[ip]*100/n, o } }' "$TMP" | sort -nr | top_n 5

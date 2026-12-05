@@ -22,4 +22,8 @@ cat_any() { zcat -f -- "$@"; }
 # Validate HH:MM
 check_hhmm() { [[ "$1" =~ ^[0-2][0-9]:[0-5][0-9]$ ]] || die "time must be HH:MM (got '$1')"; }
 
+# First N lines, like head -n N, but reads all input so that with
+# "set -o pipefail" the upstream sort never fails with SIGPIPE (exit 141).
+top_n() { awk -v n="$1" 'NR<=n'; }
+
 section() { printf '\n== %s ==\n' "$*"; }
