@@ -1,6 +1,6 @@
 # 10장·12장 10분 점검과 Production Checklist (책에 나온 명령)
 
-책 「CPU 사용률은 낮은데, PHP 사이트는 왜 느릴까?」에 실린 명령을 **글자 그대로** 옮겼습니다. 경로·도메인·서버 이름은 책과 같이 익명화되어 있습니다(`example.kr`, `/api-n/`, `WAS1`~`WAS3`). 책의 실제 출력과 수치는 싣지 않습니다.
+책 「CPU 사용률은 낮은데, PHP 사이트는 왜 느릴까?」에 실린 명령을 **글자 그대로** 옮겼습니다. 경로·도메인·서버 이름은 책과 같이 익명화되어 있습니다(`example.kr`, `/api-n/`, `WAS1`~`WAS3`). 책의 실제 출력과 집계 결과는 싣지 않습니다(절 제목은 책 그대로).
 
 - **책의 표시**: 책에서 명령 바로 위에 붙인 라벨(실제 실행 명령, 재현용 예시 등)과 절 첫머리의 [사후 재검증]·[재현용 예시] 표시를 그대로 옮겼습니다. 표시가 없으면 "없음"입니다.
 - **샘플로 해 보기**: 저장소 최상위 폴더에서 가짜 샘플 로그(`samples/`)로 실행합니다. 날짜·파일만 바꾼 것이 기본이고, 그 밖에 바꾼 것은 "샘플용 변형"이라고 적었습니다.
@@ -39,7 +39,7 @@ curl -s 'http://127.0.0.1:8081/fpm-status?json'
 ```
 
 - 결과 읽는 법: `active`·`idle`·`total processes`, `listen queue`를 본다. `max children reached`와 `slow requests`는 기동 이후 누적값이라 두 시점의 차이로 본다. 조회 실패만으로 FPM 상태를 판단하지 않는다.
-- 샘플로 해 보기: 저장해 둔 응답 예시를 열어 봅니다 (`status-normal.json`과 비교).
+- 샘플로 해 보기: 샘플용 변형: 서버에 묻는 대신 저장해 둔 응답 예시를 엽니다 (`status-normal.json`과 비교).
 
   ```bash
   cat samples/synthetic/WAS2/php-fpm/status-saturated.json
@@ -74,7 +74,7 @@ grep -Ei 'seems busy|max_children' /var/log/php-fpm/error.log
 mysql -e 'SHOW FULL PROCESSLIST;'
 ```
 
-- 결과 읽는 법: `Time`이 큰 쿼리, 같은 `State`로 쌓인 연결을 본다. 다른 계정의 세션까지 보려면 `PROCESS` 권한이 필요하다.
+- 결과 읽는 법: `Time`은 `Command`·`State`와 함께 읽는다. `Sleep`의 `Time`은 쉬고 있는 시간이다. 실행 중(`Query`)인데 `Time`이 큰 쿼리, 같은 `State`로 쌓인 연결을 본다. 다른 계정의 세션까지 보려면 `PROCESS` 권한이 필요하다.
 - 샘플로 해 보기: 현재 DB에 실행하는 명령이라 샘플이 없습니다.
 
 ### 최근 1,000줄의 상태코드
@@ -115,9 +115,13 @@ tail -n 100 /var/log/php-fpm/www-slow.log
 
 ## 12.3 1차 Checklist — 서버 전체 자원
 
+- 책의 표시: 재현용 조회 명령
+
 이 절의 명령은 [10.3절](#103-24분--cpu-memory-load-disk에서-큰-병목부터-제거한다)과 같습니다.
 
 ## 12.4 2차 Checklist — PHP-FPM Worker
+
+- 책의 표시: 재현용 조회 명령 — 사전 설정과 주소·포트 적용은 10.4절 참조
 
 이 절의 명령은 [10.4절](#104-46분--php-fpm-worker-pool이-막혀-있는지-확인한다)과 같습니다.
 
@@ -141,6 +145,8 @@ awk '{count[$9]++} END {for (code in count) print code, count[code]}' /var/log/n
   ```
 
 ## 12.8 5차 Checklist — DB가 Worker를 붙잡고 있는가
+
+- 책의 표시: 재현용 조회 명령
 
 이 절의 명령은 [10.5절](#105-68분--db와-nginx를-함께-본다)과 같습니다.
 

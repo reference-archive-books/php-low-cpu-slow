@@ -1,6 +1,6 @@
 # Appendix A. Command Logs (commands from the book)
 
-These are the commands printed in *Why Is My PHP Site Slow When CPU Usage Is Low?*, copied **verbatim**. Paths, domains, and server names are anonymized exactly as in the book (`example.kr`, `/api-n/`, `WAS1`-`WAS3`). The book's actual output and numbers are not included.
+These are the commands printed in *Why Is My PHP Site Slow When CPU Usage Is Low?*, copied **verbatim**. Paths, domains, and server names are anonymized exactly as in the book (`example.kr`, `/api-n/`, `WAS1`-`WAS3`). The book's actual output and results are not included (section titles are as in the book).
 
 - **Book label**: the label printed right above the command (Command actually run, Illustrative example, etc.) and any [Retrospective verification] or [Illustrative example] tag that opens the section. "None" when the book has neither.
 - **Try on samples**: run from the repository root against the synthetic logs in `samples/`. Normally only the date and file change; anything else is marked "Sample variant".
@@ -20,7 +20,7 @@ These are the commands printed in *Why Is My PHP Site Slow When CPU Usage Is Low
 journalctl -k --since "2026-09-08 08:30:00" --until "2026-09-08 08:55:59"
 ```
 
-- Reading the result: `-- No entries --` means no kernel messages in the window. Records before a reboot survive only with persistent journald storage.
+- Reading the result: `-k` reads the current boot only; if the server rebooted after the window, add a boot selector such as `-b -1`. `-- No entries --` means no kernel messages in the boot and window queried. Records from earlier boots survive only with persistent journald storage.
 - Try on samples: The journal is binary, so the sample holds output text only: `less samples/synthetic/WAS1/journal/journalctl_20300305.txt`
 
 ## A.1.2 Checking systemd Warnings
@@ -50,7 +50,7 @@ journalctl --since "2026-09-08 08:30:00" --until "2026-09-08 08:55:59" -p warnin
 sar -u -f /var/log/sa/sa08 -s 08:25:00 -e 09:00:00
 ```
 
-- Reading the result: High `%idle` and low `%iowait` throughout mean CPU and disk waits were not the main cause of delay.
+- Reading the result: High `%idle` and low `%iowait` throughout suggest the server's CPU as a whole was not saturated. It is an average, so one saturated core can hide (`sar -P ALL`), and `%iowait` is not disk latency; read it with `-d`.
 - Try on samples: `sa` files are binary, so the samples hold output text only: `less samples/synthetic/WAS1/sar/sar_20300305.txt`
 
 ## A.2.2 Load Average and Run Queue
@@ -80,7 +80,7 @@ sar -q -f /var/log/sa/sa08 -s 08:25:00 -e 09:00:00
 sar -r -f /var/log/sa/sa08 -s 08:30:00 -e 08:55:59
 ```
 
-- Reading the result: Read the available-memory column (`kbavail` in newer sysstat), not just `%memused`; page cache counts as used.
+- Reading the result: Read the available-memory column (`kbavail` in newer sysstat), not just `%memused`; whether page cache counts as used depends on the sysstat version.
 - Try on samples: `sa` files are binary, so the samples hold output text only: `less samples/synthetic/WAS1/sar/sar_20300305.txt`
 
 ## A.2.4 Swap Usage
@@ -110,7 +110,7 @@ sar -S -f /var/log/sa/sa08 -s 08:30:00 -e 08:55:59
 sar -W -f /var/log/sa/sa08 -s 08:30:00 -e 08:55:59
 ```
 
-- Reading the result: Near-zero `pswpin/s` and `pswpout/s` mean swap was not slowing things down then, however full it was.
+- Reading the result: Near-zero `pswpin/s` and `pswpout/s` mean there was little swap traffic then, however full swap was. It is not proof that swap played no part in the delay.
 - Try on samples: `sa` files are binary, so the samples hold output text only: `less samples/synthetic/WAS1/sar/sar_20300305.txt`
 
 ## A.2.6 Disk I/O
@@ -326,7 +326,7 @@ zgrep '2026/09/08 08:' /var/log/nginx/example.kr.error.log-20260909.gz | awk '$2
 zgrep '2026/09/08 08:' /var/log/nginx/example.kr.error.log-20260909.gz | awk '$2 >= "08:30:00" && $2 <= "08:55:59"' | grep -Ei 'upstream|fastcgi|timed out|timeout|connect\(\) failed|connection refused|prematurely closed|no live upstreams|too many open files|worker_connections'
 ```
 
-- Reading the result: No output means Nginx logged no upstream connection or timeout errors in the window.
+- Reading the result: No output means no matching lines in that file and window; it does not prove the upstream was fast.
 - Try on samples: The only upstream timeout (07:12) is outside the window, so empty output is expected.
 
   ```bash
@@ -445,7 +445,7 @@ grep -oE '\] [A-Za-z0-9_:>-]+\(\)' /tmp/fpm_slow_0830_0855.log \
 ```
 
 - Reading the result: The first prints `count script`, the second `count function`. The function count includes every frame, so the whole call path rises together.
-- Try on samples: Run the A.6 extraction command first.
+- Try on samples: First command only. Run the A.6 extraction command first.
 
   ```bash
   grep '^script_filename = ' /tmp/fpm_slow_0830_0855.log | sed 's#^script_filename = ##' | sort | uniq -c | sort -nr | head -20
@@ -463,7 +463,7 @@ grep -oE '\] [A-Za-z0-9_:>-]+\(\)' /tmp/fpm_slow_0830_0855.log \
 SHOW VARIABLES WHERE Variable_name IN ('log_error','slow_query_log','slow_query_log_file','long_query_time');
 ```
 
-- Reading the result: Check `slow_query_log` is `ON` and the `long_query_time` value. Queries under the threshold are not in the slow log.
+- Reading the result: Check `slow_query_log` is `ON` and the `long_query_time` value. Queries under the threshold are normally absent from the slow log (unless `log_queries_not_using_indexes` is on).
 - Try on samples: SQL run in MySQL, so there is no sample.
 
 ## A.7.1 MySQL Error Log: Many Warnings Do Not Establish a Cause
@@ -498,7 +498,7 @@ grep -E '^2026-09-08 +8:(3[0-9]|4[0-9]|5[0-5]):' /var/log/mysql_error.log | wc -
 grep -E '^2026-09-08 +9:(0[0-9]|1[0-9]|2[0-5]):' /var/log/mysql_error.log | wc -l
 ```
 
-- Reading the result: Similar counts mean the warnings are routine and unlikely to be the cause.
+- Reading the result: Similar counts mean logging did not rise in the window. The command counts lines, not message types, so open the lines to compare what they say.
 - Try on samples: Sample variant: the three lines are folded into one loop.
 
   ```bash

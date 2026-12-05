@@ -9,7 +9,7 @@ CPU was mostly idle, because PHP-FPM workers were busy waiting. This repository
 turns the book's diagnostic flow into files you can use on your own servers:
 
 - the commands printed in the book, by chapter and section, exactly as printed
-- read-only scripts that repeat the same checks for any date or server (Nginx, PHP-FPM, MySQL, sysstat)
+- scripts that repeat the same checks for any date or server (Nginx, PHP-FPM, MySQL, sysstat)
 - configuration examples (PHP-FPM pool, local status page, upstream weights, log retention)
 - checklists, an incident-record template, and AI prompt templates (English and Korean)
 - synthetic sample logs so you can try the commands and scripts without a server
@@ -75,7 +75,8 @@ example is in `configs/`).
 The scripts wrap the book's commands so you can rerun them with a date, window, and files as
 arguments. For the commands exactly as printed, see [Commands from the book](#commands-from-the-book).
 
-Only `01` runs without options. `02`-`08` need a **date, a time window, and log files**.
+`01` needs no options, and `03` queries `http://127.0.0.1:8081/fpm-status?json` by default. The others need
+their inputs: `02` a sysstat file and a time window, `04`-`08` a **date, a time window, and log files**.
 Run a script with no options, or with `-h`, to print its usage. Example: `scripts/05_nginx_window.sh -h`
 
 | Script | Required | Common options |
@@ -128,7 +129,8 @@ text (`$S/WAS1/sar/sar_20300305.txt`). On a real server, for example:
 
 ## Before you run anything in production
 
-- All scripts are **read-only**. Still, read a script before running it on a production host.
+- The scripts do not change your logs or configuration (`06` writes a temporary file, and a file with `-o`).
+  Still, read a script before running it on a production host.
 - Match your log format. `scripts/lib/common.sh` assumes Nginx `combined`
   (`$1` IP, `$4` time, `$7` URI, `$9` status). Override with environment
   variables, e.g. `NGINX_STATUS_FIELD=10 scripts/05_nginx_window.sh ...`

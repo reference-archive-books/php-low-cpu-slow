@@ -1,6 +1,6 @@
 # 부록 A Command Logs (책에 나온 명령)
 
-책 「CPU 사용률은 낮은데, PHP 사이트는 왜 느릴까?」에 실린 명령을 **글자 그대로** 옮겼습니다. 경로·도메인·서버 이름은 책과 같이 익명화되어 있습니다(`example.kr`, `/api-n/`, `WAS1`~`WAS3`). 책의 실제 출력과 수치는 싣지 않습니다.
+책 「CPU 사용률은 낮은데, PHP 사이트는 왜 느릴까?」에 실린 명령을 **글자 그대로** 옮겼습니다. 경로·도메인·서버 이름은 책과 같이 익명화되어 있습니다(`example.kr`, `/api-n/`, `WAS1`~`WAS3`). 책의 실제 출력과 집계 결과는 싣지 않습니다(절 제목은 책 그대로).
 
 - **책의 표시**: 책에서 명령 바로 위에 붙인 라벨(실제 실행 명령, 재현용 예시 등)과 절 첫머리의 [사후 재검증]·[재현용 예시] 표시를 그대로 옮겼습니다. 표시가 없으면 "없음"입니다.
 - **샘플로 해 보기**: 저장소 최상위 폴더에서 가짜 샘플 로그(`samples/`)로 실행합니다. 날짜·파일만 바꾼 것이 기본이고, 그 밖에 바꾼 것은 "샘플용 변형"이라고 적었습니다.
@@ -20,7 +20,7 @@
 journalctl -k --since "2026-09-08 08:30:00" --until "2026-09-08 08:55:59"
 ```
 
-- 결과 읽는 법: `-- No entries --`면 그 구간에 커널 메시지가 없다. 재부팅 전 기록은 journald 영구 저장 설정이 있어야 남는다.
+- 결과 읽는 법: `-k`는 현재 부팅의 커널 메시지만 보므로, 구간 이후 재부팅했다면 `-b -1` 같은 부팅 지정이 필요하다. `-- No entries --`는 조회한 부팅·구간에 커널 메시지가 없다는 뜻이다. 재부팅 전 기록은 journald 영구 저장 설정이 있어야 남는다.
 - 샘플로 해 보기: journal은 바이너리라 샘플에는 출력 텍스트만 있습니다: `less samples/synthetic/WAS1/journal/journalctl_20300305.txt`
 
 ## A.1.2 systemd warning 확인
@@ -50,7 +50,7 @@ journalctl --since "2026-09-08 08:30:00" --until "2026-09-08 08:55:59" -p warnin
 sar -u -f /var/log/sa/sa08 -s 08:25:00 -e 09:00:00
 ```
 
-- 결과 읽는 법: `%idle`이 구간 내내 높고 `%iowait`가 낮으면 CPU·디스크 대기가 지연의 주원인은 아니다.
+- 결과 읽는 법: `%idle`이 구간 내내 높고 `%iowait`가 낮으면 서버 전체 CPU가 포화되지는 않았다는 근거가 된다. 다만 평균이라 코어 하나의 포화는 가려질 수 있고(`sar -P ALL`), `%iowait`는 디스크 지연 자체가 아니므로 `-d`와 함께 본다.
 - 샘플로 해 보기: `sa` 파일은 바이너리라 샘플에는 출력 텍스트만 있습니다: `less samples/synthetic/WAS1/sar/sar_20300305.txt`
 
 ## A.2.2 Load Average와 Run Queue
@@ -80,7 +80,7 @@ sar -q -f /var/log/sa/sa08 -s 08:25:00 -e 09:00:00
 sar -r -f /var/log/sa/sa08 -s 08:30:00 -e 08:55:59
 ```
 
-- 결과 읽는 법: `%memused`만 보지 말고 가용 메모리 열(sysstat 버전에 따라 `kbavail`)을 본다. 캐시도 사용량에 포함된다.
+- 결과 읽는 법: `%memused`만 보지 말고 가용 메모리 열(`kbavail`, sysstat 버전에 따라 다름)을 본다. 캐시를 사용량에 넣는지는 sysstat 버전마다 다르다.
 - 샘플로 해 보기: `sa` 파일은 바이너리라 샘플에는 출력 텍스트만 있습니다: `less samples/synthetic/WAS1/sar/sar_20300305.txt`
 
 ## A.2.4 Swap 사용량
@@ -110,7 +110,7 @@ sar -S -f /var/log/sa/sa08 -s 08:30:00 -e 08:55:59
 sar -W -f /var/log/sa/sa08 -s 08:30:00 -e 08:55:59
 ```
 
-- 결과 읽는 법: `pswpin/s`·`pswpout/s`가 거의 0이면 Swap이 차 있어도 그 시간에 Swap 때문에 느려진 것은 아니다.
+- 결과 읽는 법: `pswpin/s`·`pswpout/s`가 거의 0이면 Swap이 차 있어도 그 시간에 Swap 입출력은 거의 없었다는 뜻이다. Swap이 지연에 전혀 관여하지 않았다는 증명은 아니다.
 - 샘플로 해 보기: `sa` 파일은 바이너리라 샘플에는 출력 텍스트만 있습니다: `less samples/synthetic/WAS1/sar/sar_20300305.txt`
 
 ## A.2.6 Disk I/O
@@ -326,7 +326,7 @@ zgrep '2026/09/08 08:' /var/log/nginx/example.kr.error.log-20260909.gz | awk '$2
 zgrep '2026/09/08 08:' /var/log/nginx/example.kr.error.log-20260909.gz | awk '$2 >= "08:30:00" && $2 <= "08:55:59"' | grep -Ei 'upstream|fastcgi|timed out|timeout|connect\(\) failed|connection refused|prematurely closed|no live upstreams|too many open files|worker_connections'
 ```
 
-- 결과 읽는 법: 출력이 없으면 그 구간에 Nginx가 upstream 연결·timeout 오류를 남기지 않았다는 뜻이다.
+- 결과 읽는 법: 출력이 없으면 그 파일·구간에 이 낱말과 맞는 줄이 없다는 뜻이다. upstream이 느리지 않았다는 증명은 아니다.
 - 샘플로 해 보기: 구간 밖(07:12)의 upstream timeout은 시각 필터로 빠지므로 출력이 없는 것이 맞습니다.
 
   ```bash
@@ -445,7 +445,7 @@ grep -oE '\] [A-Za-z0-9_:>-]+\(\)' /tmp/fpm_slow_0830_0855.log \
 ```
 
 - 결과 읽는 법: 첫 명령은 `건수 스크립트`, 둘째는 `건수 함수`. 함수 집계는 trace의 모든 줄을 세므로 호출 경로 전체가 함께 올라온다.
-- 샘플로 해 보기: 먼저 A.6의 추출 명령을 실행합니다.
+- 샘플로 해 보기: 첫 번째 명령만 옮겼습니다. 먼저 A.6의 추출 명령을 실행합니다.
 
   ```bash
   grep '^script_filename = ' /tmp/fpm_slow_0830_0855.log | sed 's#^script_filename = ##' | sort | uniq -c | sort -nr | head -20
@@ -463,7 +463,7 @@ grep -oE '\] [A-Za-z0-9_:>-]+\(\)' /tmp/fpm_slow_0830_0855.log \
 SHOW VARIABLES WHERE Variable_name IN ('log_error','slow_query_log','slow_query_log_file','long_query_time');
 ```
 
-- 결과 읽는 법: `slow_query_log`가 `ON`인지, `long_query_time`이 몇 초인지 본다. 기준보다 짧은 쿼리는 slow log에 없다.
+- 결과 읽는 법: `slow_query_log`가 `ON`인지, `long_query_time`이 몇 초인지 본다. 기준보다 짧은 쿼리는 보통 slow log에 없다(`log_queries_not_using_indexes`가 켜져 있으면 예외).
 - 샘플로 해 보기: MySQL에서 실행하는 SQL이라 샘플이 없습니다.
 
 ## A.7.1 MySQL error log - Warning이 많다고 장애 원인은 아니다
@@ -498,7 +498,7 @@ grep -E '^2026-09-08 +8:(3[0-9]|4[0-9]|5[0-5]):' /var/log/mysql_error.log | wc -
 grep -E '^2026-09-08 +9:(0[0-9]|1[0-9]|2[0-5]):' /var/log/mysql_error.log | wc -l
 ```
 
-- 결과 읽는 법: 세 숫자가 비슷하면 그 경고는 평소에도 있던 것이라 장애 원인으로 보기 어렵다.
+- 결과 읽는 법: 세 숫자가 비슷하면 구간 안에서 로그가 특별히 늘지 않았다는 뜻이다. 명령은 메시지 종류가 아니라 줄 수를 세므로, 종류가 같은지는 내용을 열어 확인한다.
 - 샘플로 해 보기: 샘플용 변형: 세 줄을 반복문 하나로 묶었습니다.
 
   ```bash

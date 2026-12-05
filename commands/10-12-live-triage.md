@@ -1,6 +1,6 @@
 # Chapters 10 and 12. Ten-Minute Triage and Production Checklist (commands from the book)
 
-These are the commands printed in *Why Is My PHP Site Slow When CPU Usage Is Low?*, copied **verbatim**. Paths, domains, and server names are anonymized exactly as in the book (`example.kr`, `/api-n/`, `WAS1`-`WAS3`). The book's actual output and numbers are not included.
+These are the commands printed in *Why Is My PHP Site Slow When CPU Usage Is Low?*, copied **verbatim**. Paths, domains, and server names are anonymized exactly as in the book (`example.kr`, `/api-n/`, `WAS1`-`WAS3`). The book's actual output and results are not included (section titles are as in the book).
 
 - **Book label**: the label printed right above the command (Command actually run, Illustrative example, etc.) and any [Retrospective verification] or [Illustrative example] tag that opens the section. "None" when the book has neither.
 - **Try on samples**: run from the repository root against the synthetic logs in `samples/`. Normally only the date and file change; anything else is marked "Sample variant".
@@ -39,7 +39,7 @@ curl -s 'http://127.0.0.1:8081/fpm-status?json'
 ```
 
 - Reading the result: Read `active`, `idle`, `total processes`, and `listen queue`. `max children reached` and `slow requests` are cumulative since start, so compare two readings. A failed request alone says nothing about FPM's state.
-- Try on samples: Opens a saved example response (compare with `status-normal.json`).
+- Try on samples: Sample variant: opens a saved example response instead of querying a server (compare with `status-normal.json`).
 
   ```bash
   cat samples/synthetic/WAS2/php-fpm/status-saturated.json
@@ -74,7 +74,7 @@ grep -Ei 'seems busy|max_children' /var/log/php-fpm/error.log
 mysql -e 'SHOW FULL PROCESSLIST;'
 ```
 
-- Reading the result: Look for large `Time` values and many connections in the same `State`. Seeing other accounts' sessions needs the `PROCESS` privilege.
+- Reading the result: Read `Time` together with `Command` and `State`; for `Sleep` it is idle time. Look for running (`Query`) statements with large `Time` and many connections in the same `State`. Seeing other accounts' sessions needs the `PROCESS` privilege.
 - Try on samples: Runs against a live database, so there is no sample.
 
 ### Status codes in the last 1,000 lines
@@ -115,9 +115,13 @@ tail -n 100 /var/log/php-fpm/www-slow.log
 
 ## 12.3 First Checklist: System-Wide Resources
 
+- Book label: Illustrative read-only commands
+
 The command in this section is the same as in [section 10.3](#103-minutes-24-check-cpu-memory-load-and-disk-for-major-bottlenecks).
 
 ## 12.4 Second Checklist: PHP-FPM Workers
+
+- Book label: 
 
 The command in this section is the same as in [section 10.4](#104-minutes-46-check-whether-the-php-fpm-worker-pool-is-blocked).
 
@@ -141,6 +145,8 @@ awk '{count[$9]++} END {for (code in count) print code, count[code]}' /var/log/n
   ```
 
 ## 12.8 Fifth Checklist: Is the Database Holding Workers?
+
+- Book label: Illustrative read-only command
 
 The command in this section is the same as in [section 10.5](#105-minutes-68-examine-the-database-and-nginx-together).
 

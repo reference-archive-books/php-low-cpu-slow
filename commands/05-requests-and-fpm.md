@@ -1,6 +1,6 @@
 # Chapter 5. Comparing Request Volume with PHP-FPM State During the Incident (commands from the book)
 
-These are the commands printed in *Why Is My PHP Site Slow When CPU Usage Is Low?*, copied **verbatim**. Paths, domains, and server names are anonymized exactly as in the book (`example.kr`, `/api-n/`, `WAS1`-`WAS3`). The book's actual output and numbers are not included.
+These are the commands printed in *Why Is My PHP Site Slow When CPU Usage Is Low?*, copied **verbatim**. Paths, domains, and server names are anonymized exactly as in the book (`example.kr`, `/api-n/`, `WAS1`-`WAS3`). The book's actual output and results are not included (section titles are as in the book).
 
 - **Book label**: the label printed right above the command (Command actually run, Illustrative example, etc.) and any [Retrospective verification] or [Illustrative example] tag that opens the section. "None" when the book has neither.
 - **Try on samples**: run from the repository root against the synthetic logs in `samples/`. Normally only the date and file change; anything else is marked "Sample variant".
@@ -31,11 +31,13 @@ zgrep '08/Sep/2026:08:' /var/log/nginx/example.kr.access.log-20260909.gz \
 
 ## 5.5 Request Counts Still Did Not Explain Everything
 
+- Book label: Per-minute request counts by recorded timestamp — Nginx access log
+
 The command in this section is the same as in [section 5.2](#52-request-counts-peaked-between-0840-and-0849).
 
 ### PHP-FPM warnings per server
 
-- Book label: None
+- Book label: PHP-FPM warnings by server — PHP-FPM error.log on each server
 - When: To line up PHP-FPM warnings per server minute by minute (Table 5-1 in the book)
 - Change: the date `08-Sep-2026`, the hour `08`, the minute pattern `(3[0-9]|4[0-9]|5[0-5])` (minutes 30-55), and the error.log path (varies by distribution)
 

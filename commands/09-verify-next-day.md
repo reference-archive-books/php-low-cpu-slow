@@ -1,6 +1,6 @@
 # Chapter 9. Did the Changes Help? Verifying the Same Time Window (commands from the book)
 
-These are the commands printed in *Why Is My PHP Site Slow When CPU Usage Is Low?*, copied **verbatim**. Paths, domains, and server names are anonymized exactly as in the book (`example.kr`, `/api-n/`, `WAS1`-`WAS3`). The book's actual output and numbers are not included.
+These are the commands printed in *Why Is My PHP Site Slow When CPU Usage Is Low?*, copied **verbatim**. Paths, domains, and server names are anonymized exactly as in the book (`example.kr`, `/api-n/`, `WAS1`-`WAS3`). The book's actual output and results are not included (section titles are as in the book).
 
 - **Book label**: the label printed right above the command (Command actually run, Illustrative example, etc.) and any [Retrospective verification] or [Illustrative example] tag that opens the section. "None" when the book has neither.
 - **Try on samples**: run from the repository root against the synthetic logs in `samples/`. Normally only the date and file change; anything else is marked "Sample variant".
@@ -48,7 +48,7 @@ zgrep '09/Sep/2026:08:' /var/log/nginx/example.kr.access.log-20260910.gz | awk -
 ```
 
 - Reading the result: The first prints the window total; the second prints `status count`. Count the incident day the same way and compare.
-- Try on samples:
+- Try on samples: Sample variant: first command only, joined onto one line.
 
   ```bash
   zgrep '06/Mar/2030:08:' samples/synthetic/WAS1/nginx/access.log-20300307.gz | awk '{ split($4, t, ":"); minute = t[3] + 0; if (minute >= 30 && minute <= 55) count++ } END { print count }'

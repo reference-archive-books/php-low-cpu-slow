@@ -1,6 +1,6 @@
 # Chapter 6. Which Requests Were Holding Workers for So Long? (commands from the book)
 
-These are the commands printed in *Why Is My PHP Site Slow When CPU Usage Is Low?*, copied **verbatim**. Paths, domains, and server names are anonymized exactly as in the book (`example.kr`, `/api-n/`, `WAS1`-`WAS3`). The book's actual output and numbers are not included.
+These are the commands printed in *Why Is My PHP Site Slow When CPU Usage Is Low?*, copied **verbatim**. Paths, domains, and server names are anonymized exactly as in the book (`example.kr`, `/api-n/`, `WAS1`-`WAS3`). The book's actual output and results are not included (section titles are as in the book).
 
 - **Book label**: the label printed right above the command (Command actually run, Illustrative example, etc.) and any [Retrospective verification] or [Illustrative example] tag that opens the section. "None" when the book has neither.
 - **Try on samples**: run from the repository root against the synthetic logs in `samples/`. Normally only the date and file change; anything else is marked "Sample variant".
@@ -62,7 +62,7 @@ grep -R -E '^[[:space:]]*(request_slowlog_timeout|slowlog)[[:space:]]*=' \
 /etc/php-fpm.conf /etc/php-fpm.d/*.conf
 ```
 
-- Reading the result: No output means the slowlog is off. The `slowlog` path is the file the next command reads.
+- Reading the result: No output means the searched files have no such directive. Check that it is the active pool config and that `request_slowlog_timeout` is greater than 0. The `slowlog` path is the file the next command reads.
 - Try on samples: Runs on the repository's example config instead of a sample log.
 
   ```bash
@@ -81,7 +81,7 @@ zcat /var/log/php-fpm/www-slow.log-20260909.gz \
 ```
 
 - Reading the result: The top frame is where the worker was when it crossed the threshold; lines below are its callers. One trace does not prove the whole duration was spent there.
-- Try on samples:
+- Try on samples: Sample variant: the line range is changed to the sample's first trace (lines 1-7).
 
   ```bash
   zcat samples/synthetic/WAS2/php-fpm/www-slow.log-20300306.gz | sed -n '1,7p'
