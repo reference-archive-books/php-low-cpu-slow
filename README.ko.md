@@ -7,13 +7,15 @@
 원인은 무언가를 기다리며 점유된 PHP-FPM Worker였습니다. 이 저장소는 책의 진단
 흐름을 자신의 서버에서 바로 쓸 수 있는 파일로 정리했습니다.
 
-- Nginx, PHP-FPM, MySQL, sysstat 로그용 읽기 전용 진단 스크립트
+- 책에 나온 명령 모음 (장·절별, 책에 실린 그대로)
+- 같은 확인을 날짜·서버만 바꿔 반복할 때 쓰는 읽기 전용 스크립트 (Nginx, PHP-FPM, MySQL, sysstat)
 - 설정 예시 (PHP-FPM Pool, 내부 전용 status, upstream weight, 로그 보존)
 - 체크리스트, 장애 기록 양식, AI 질문 양식 (한국어·영어)
-- 서버 없이 모든 스크립트를 시험할 수 있는 가짜 샘플 로그
+- 서버 없이 명령과 스크립트를 시험할 수 있는 가짜 샘플 로그
 
-**이 파일들은 다시 쓰기 좋게 일반화한 것이며, 책 속 장애 당시 실행한 명령이나
-실제 출력이 아닙니다.** 샘플 로그도 새로 만든 가짜 데이터입니다.
+**`commands/`는 책에 실린 명령을 글자 그대로 옮긴 것입니다(경로·서버 이름은 책과 같이 익명화).
+그 밖의 스크립트와 설정은 다시 쓰기 좋게 일반화한 것입니다.** 책의 실제 출력과 수치는
+어디에도 싣지 않았고, 샘플 로그는 새로 만든 가짜 데이터입니다.
 
 ## 바로 해 보기
 
@@ -24,12 +26,33 @@ S=samples/synthetic
 scripts/05_nginx_window.sh -d 05/Mar/2030 -s 08:30 -e 08:55 -r /api-n/notify/stream $S/WAS1/nginx/access.log-20300306.gz
 ```
 
-스크립트별 옵션과 예시는 [스크립트 실행 방법](#스크립트-실행-방법), 샘플 설명은 [samples/README.md](samples/README.md)에 있습니다.
+책에 나온 명령은 [책 명령어 모음](#책-명령어-모음), 스크립트별 옵션과 예시는 [스크립트 실행 방법](#스크립트-실행-방법), 샘플 설명은 [samples/README.md](samples/README.md)에 있습니다.
+
+## 책 명령어 모음
+
+책에 실린 명령을 장·절 순서로 모았습니다. 명령마다 책의 표시(실제 실행 명령, 재현용 예시,
+사후 재검증 등), 언제 쓰는지, 바꿀 곳, 결과 읽는 법을 짧게 붙였고, 샘플 로그로 돌려 볼 수 있는
+명령은 샘플용 줄도 넣었습니다. 다른 절에 같은 명령이 다시 나오면 처음 나온 곳으로 연결합니다.
+
+| 장 | 파일 | 명령 | 다루는 절 |
+|---|---|---|---|
+| 1장 CPU는 놀고 있는데 사이트는 왜 느린가? | [01-cpu-is-idle](commands/01-cpu-is-idle.ko.md) | 2 | 1.4, 1.5 (4.3은 1.4와 같음) |
+| 5장 실제 장애 시간대의 요청량과 FPM 상태 | [05-requests-and-fpm](commands/05-requests-and-fpm.ko.md) | 2 | 5.2, 5.5 |
+| 6장 어떤 요청이 Worker를 오래 붙잡고 있었을까? | [06-slowlog](commands/06-slowlog.ko.md) | 4 | 6.2 |
+| 7장 Nginx 499는 무엇을 말하고 있었나 | [07-nginx-499](commands/07-nginx-499.ko.md) | 5 | 7.4, 7.5, 7.6 |
+| 8장 max_children을 올리는 것만으로 충분했을까? | [08-tuning-checks](commands/08-tuning-checks.ko.md) | 4 | 8.2, 8.4 |
+| 9장 조치 후 정말 나아졌는가? | [09-verify-next-day](commands/09-verify-next-day.ko.md) | 4 | 9.2~9.5 |
+| 10장·12장 10분 점검과 Production Checklist | [10-12-live-triage](commands/10-12-live-triage.ko.md) | 8 | 10.3~10.6, 12.3~12.11 |
+| 부록 A Command Logs | [A-command-logs](commands/A-command-logs.ko.md) | 30 | A.1~A.7 |
+
+명령 수는 중복을 뺀 명령 블록 수입니다. 프롤로그의 명령 두 개는 표기 견본이라 넣지 않았고,
+8.5 upstream 설정과 8.7 SSE 코드는 명령이 아니라서 넣지 않았습니다(upstream 예시는 `configs/`).
 
 ## 구성
 
 | 경로 | 내용 | 책 |
 |---|---|---|
+| `commands/` | 책에 나온 명령 (장별 한·영) | 1, 5~10, 12장, 부록 A |
 | `scripts/01_system_now.sh` | 현재 CPU, 메모리, swap 활동, 디스크 | 10.3, 12.3 |
 | `scripts/02_sar_history.sh` | sysstat 파일로 과거 구간 조회 | 4장, A.2 |
 | `scripts/03_fpm_status.sh` | PHP-FPM status 조회와 경고 표시 | 3.2, 10.4, 12.4 |
@@ -45,6 +68,9 @@ scripts/05_nginx_window.sh -d 05/Mar/2030 -s 08:30 -e 08:55 -r /api-n/notify/str
 | `samples/` | 가짜 로그와 생성 스크립트 | 부록 A |
 
 ## 스크립트 실행 방법
+
+스크립트는 책 명령을 날짜·구간·파일만 인자로 받아 반복 실행하기 쉽게 감싼 도구입니다.
+책의 명령 그대로가 필요하면 [책 명령어 모음](#책-명령어-모음)을 보세요.
 
 `01`만 옵션 없이 실행합니다. `02`~`08`은 **날짜, 시간 구간, 로그 파일**을 지정해야 합니다.
 옵션 없이 실행하거나 `-h`를 붙이면 사용법이 출력됩니다. 예: `scripts/05_nginx_window.sh -h`
@@ -141,7 +167,7 @@ Windows에서 clone하면 Git이 줄 끝을 CRLF로 바꿔 `pipefail: invalid op
 ## 라이선스
 
 - 스크립트, 설정 예시, 샘플 생성기: [MIT](LICENSE)
-- 문서 (README, 체크리스트, 템플릿, 프롬프트): [CC BY 4.0](LICENSE-docs)
-- 책 본문은 포함하지 않으며, 저작권은 모두 Reference Archive에 있습니다.
+- 문서 (README, 책 명령어 모음, 체크리스트, 템플릿, 프롬프트): [CC BY 4.0](LICENSE-docs)
+- 책 본문(설명·분석·실제 출력)은 포함하지 않으며, 저작권은 모두 Reference Archive에 있습니다.
 
 오류 제보와 개선 의견을 환영합니다.

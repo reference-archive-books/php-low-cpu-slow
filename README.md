@@ -8,13 +8,15 @@ The book follows one production incident: a PHP site that slowed down while the
 CPU was mostly idle, because PHP-FPM workers were busy waiting. This repository
 turns the book's diagnostic flow into files you can use on your own servers:
 
-- read-only diagnostic scripts for Nginx, PHP-FPM, MySQL, and sysstat logs
+- the commands printed in the book, by chapter and section, exactly as printed
+- read-only scripts that repeat the same checks for any date or server (Nginx, PHP-FPM, MySQL, sysstat)
 - configuration examples (PHP-FPM pool, local status page, upstream weights, log retention)
 - checklists, an incident-record template, and AI prompt templates (English and Korean)
-- synthetic sample logs so you can try every script without a server
+- synthetic sample logs so you can try the commands and scripts without a server
 
-**These files are generalized for reuse. They are not the exact commands or the
-real output from the incident in the book.** The sample logs are invented.
+**`commands/` holds the book's commands copied verbatim (paths and server names anonymized as in
+the book). Everything else is generalized for reuse.** The book's actual output and numbers are
+not included anywhere, and the sample logs are invented.
 
 ## Quick start
 
@@ -25,12 +27,35 @@ S=samples/synthetic
 scripts/05_nginx_window.sh -d 05/Mar/2030 -s 08:30 -e 08:55 -r /api-n/notify/stream $S/WAS1/nginx/access.log-20300306.gz
 ```
 
-Options and examples for every script: [Running the scripts](#running-the-scripts). About the samples: [samples/README.md](samples/README.md).
+The book's commands: [Commands from the book](#commands-from-the-book). Options and examples for every script: [Running the scripts](#running-the-scripts). About the samples: [samples/README.md](samples/README.md).
+
+## Commands from the book
+
+The commands printed in the book, in chapter and section order. Each has the book's label
+(Command actually run, Illustrative example, Retrospective verification, etc.), when to use it,
+what to change, and how to read the result, plus a line to try on the sample logs where that works.
+When a later section repeats a command, it links back to the first one.
+
+| Chapter | File | Commands | Sections |
+|---|---|---|---|
+| 1. Why Is the Site Slow When the CPU Is Mostly Idle? | [01-cpu-is-idle](commands/01-cpu-is-idle.md) | 2 | 1.4, 1.5 (4.3 same as 1.4) |
+| 5. Comparing Request Volume with PHP-FPM State | [05-requests-and-fpm](commands/05-requests-and-fpm.md) | 2 | 5.2, 5.5 |
+| 6. Which Requests Were Holding Workers for So Long? | [06-slowlog](commands/06-slowlog.md) | 4 | 6.2 |
+| 7. What Nginx 499 Was Telling Us | [07-nginx-499](commands/07-nginx-499.md) | 5 | 7.4, 7.5, 7.6 |
+| 8. Was Raising max_children Enough? | [08-tuning-checks](commands/08-tuning-checks.md) | 4 | 8.2, 8.4 |
+| 9. Did the Changes Help? | [09-verify-next-day](commands/09-verify-next-day.md) | 4 | 9.2-9.5 |
+| 10 and 12. Ten-Minute Triage and Production Checklist | [10-12-live-triage](commands/10-12-live-triage.md) | 8 | 10.3-10.6, 12.3-12.11 |
+| Appendix A. Command Logs | [A-command-logs](commands/A-command-logs.md) | 30 | A.1-A.7 |
+
+Counts are command blocks without repeats. The two commands in the Prologue are formatting
+samples and are left out; the 8.5 upstream block and 8.7 SSE code are not commands (an upstream
+example is in `configs/`).
 
 ## What is here
 
 | Path | Contents | Book |
 |---|---|---|
+| `commands/` | the book's commands (English and Korean, by chapter) | Ch. 1, 5-10, 12, Appendix A |
 | `scripts/01_system_now.sh` | live CPU, memory, swap activity, disk | 10.3, 12.3 |
 | `scripts/02_sar_history.sh` | past window from sysstat files | Ch. 4, A.2 |
 | `scripts/03_fpm_status.sh` | PHP-FPM status page with warnings | 3.2, 10.4, 12.4 |
@@ -46,6 +71,9 @@ Options and examples for every script: [Running the scripts](#running-the-script
 | `samples/` | synthetic logs and their generator | Appendix A |
 
 ## Running the scripts
+
+The scripts wrap the book's commands so you can rerun them with a date, window, and files as
+arguments. For the commands exactly as printed, see [Commands from the book](#commands-from-the-book).
 
 Only `01` runs without options. `02`-`08` need a **date, a time window, and log files**.
 Run a script with no options, or with `-h`, to print its usage. Example: `scripts/05_nginx_window.sh -h`
@@ -143,7 +171,7 @@ cloned before it existed, delete the folder and clone again.
 ## License
 
 - Scripts, configuration examples, sample generator: [MIT](LICENSE)
-- Documentation (READMEs, checklists, templates, prompts): [CC BY 4.0](LICENSE-docs)
-- The book's text is not included and remains all rights reserved.
+- Documentation (READMEs, book commands, checklists, templates, prompts): [CC BY 4.0](LICENSE-docs)
+- The book's text (explanations, analysis, actual output) is not included and remains all rights reserved.
 
 Issues and corrections are welcome.
